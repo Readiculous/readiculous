@@ -14,18 +14,6 @@ datasource db {
     url      = env("DATABASE_URL")
 }
 
-model Post {
-    id        Int      @id @default(autoincrement())
-    name      String
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
-
-    createdBy   User   @relation(fields: [createdById], references: [id])
-    createdById String
-
-    @@index([name])
-}
-
 // Necessary for Next auth
 model Account {
     id                       String  @id @default(cuid())
@@ -55,14 +43,17 @@ model Session {
 }
 
 model User {
-    id            String    @id @default(cuid())
-    name          String?
-    email         String?   @unique
-    emailVerified DateTime?
-    image         String?
-    accounts      Account[]
-    sessions      Session[]
-    posts         Post[]
+    id              String      @id @default(cuid())
+    name            String?
+    email           String?     @unique
+    emailVerified   DateTime?
+    image           String?
+    accounts        Account[]
+    sessions        Session[]
+    bookshelves     Bookshelf[]
+    recommendations Book[]
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
 }
 
 model VerificationToken {
@@ -71,4 +62,51 @@ model VerificationToken {
     expires    DateTime
 
     @@unique([identifier, token])
+}
+
+// Bookshelf (책장)
+model Bookshelf {
+    id         String          @id @default(cuid())
+    name       String
+    slug       String          @unique
+    style      BookshelfStyle  @default(MINIMAL)
+    capacity   Int             @default(15)
+    revealDate DateTime?
+    isRevealed Boolean         @default(false)
+    userId     String
+    user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+    books      Book[]
+    createdAt  DateTime        @default(now())
+    updatedAt  DateTime        @updatedAt
+
+    @@index([userId])
+    @@index([slug])
+}
+
+enum BookshelfStyle {
+    MINIMAL
+    VINTAGE
+    MODERN
+    COZY
+}
+
+// Book (책 추천)
+model Book {
+    id            String    @id @default(cuid())
+    title         String
+    author        String
+    coverColor    String    @default("#8B4513")
+    coverImage    String?
+    message       String
+    position      Int
+    bookshelfId   String
+    bookshelf     Bookshelf @relation(fields: [bookshelfId], references: [id], onDelete: Cascade)
+    recommenderId String
+    recommender   User      @relation(fields: [recommenderId], references: [id])
+    createdAt     DateTime  @default(now())
+    updatedAt     DateTime  @updatedAt
+
+    @@unique([bookshelfId, position])
+    @@index([bookshelfId])
+    @@index([recommenderId])
 }
