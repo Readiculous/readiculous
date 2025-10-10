@@ -3,38 +3,37 @@
 export const COLORS = {
   // 주요 색상
   primary: {
-    500: '#8B5CF6', // 보라색
-    600: '#7C3AED',
+    500: '#A47148', // Warm Brown
+    600: '#8B5E34', // Coffee Brown
   },
 
   // 보조 색상
   secondary: {
-    500: '#EC4899', // 핑크
-    600: '#DB2777',
+    500: '#A3B18A', // Sage Green
+    600: '#798777', // Olive Gray
   },
 
   // 강조 색상
   accent: {
-    500: '#F59E0B', // 앰버
+    500: '#D4A373', // Clay / Toasted Orange
   },
 
   // 중립 색상
-  background: '#FAFAF9',
+  background: '#F8F5F0', // Paper White
   text: {
-    primary: '#1F2937',
-    secondary: '#6B7280',
+    primary: '#2C2C2C', // Deep Charcoal
+    secondary: '#6D6D6D', // Grayish Brown
   },
 
-  // 책등 색상 (따뜻한 팔레트)
   bookColors: [
-    '#8B4513', // 새들 브라운
-    '#2C3E50', // 미드나잇 블루
-    '#C0392B', // 석류색
-    '#16A085', // 그린 시
-    '#2980B9', // 벨리즈 홀
-    '#8E44AD', // 위스테리아
-    '#D35400', // 펌킨
-    '#27AE60', // 네프라이트
+    '#B5651D', // Rust Brown
+    '#5B4636', // Walnut
+    '#7D7461', // Dusty Taupe
+    '#A97155', // Leather
+    '#8C7851', // Vintage Coffee
+    '#C49E85', // Sand Beige
+    '#556B2F', // Dark Olive
+    '#734F28', // Old Book Cover
   ],
 } as const;
 
