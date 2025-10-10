@@ -77,7 +77,7 @@ export function getRandomBookColor(): string {
     '#D35400', // Pumpkin
     '#27AE60', // Nephritis
   ];
-  return colors[Math.floor(Math.random() * colors.length)] ?? colors[0];
+  return colors[Math.floor(Math.random() * colors.length)] ?? colors[0]!;
 }
 
 /**
