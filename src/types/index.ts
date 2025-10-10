@@ -1,4 +1,4 @@
-import type { Book, Bookshelf, User } from "@prisma/client";
+import type { Book, Bookshelf, BookshelfStyle, User } from "@prisma/client";
 
 // 관계가 포함된 확장 타입
 export type BookshelfWithBooks = Bookshelf & {
@@ -14,9 +14,6 @@ export type BookshelfWithBooksAndRecommenders = Bookshelf & {
 	books: BookWithRecommender[];
 	user?: Pick<User, "id" | "name" | "image">;
 };
-
-// 책장 스타일
-export type BookshelfStyle = "MINIMAL" | "VINTAGE" | "MODERN" | "COZY";
 
 // 폼 타입
 export type BookshelfFormData = {
