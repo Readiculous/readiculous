@@ -2,17 +2,22 @@ import { notFound } from 'next/navigation';
 
 import { BookShelfView } from '@/components/bookshelf/BookShelfView';
 import { api } from '@/trpc/server';
+import { cache } from 'react';
 
 interface BookshelfPageProps {
-  params: Promise<{
+  params: {
     slug: string;
-  }>;
+  };
 }
 
-export default async function BookshelfPage({ params }: BookshelfPageProps) {
-  const { slug } = await params;
+const getBookshelfBySlug = cache((slug: string) => {
+  return api.bookshelf.getBySlug({ slug }).catch(() => null);
+});
 
-  const bookshelf = await api.bookshelf.getBySlug({ slug }).catch(() => null);
+export default async function BookshelfPage({ params }: BookshelfPageProps) {
+  const { slug } = params;
+
+  const bookshelf = await getBookshelfBySlug(slug);
 
   if (!bookshelf) {
     notFound();
@@ -22,8 +27,8 @@ export default async function BookshelfPage({ params }: BookshelfPageProps) {
 }
 
 export async function generateMetadata({ params }: BookshelfPageProps) {
-  const { slug } = await params;
-  const bookshelf = await api.bookshelf.getBySlug({ slug }).catch(() => null);
+  const { slug } = params;
+  const bookshelf = await getBookshelfBySlug(slug);
 
   if (!bookshelf) {
     return {
