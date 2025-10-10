@@ -18,7 +18,7 @@ import { Label } from "@/components/ui/label";
 import { fadeInUp } from "@/lib/animations";
 import { BOOKSHELF_CONFIG } from "@/lib/constants";
 import { api } from "@/trpc/react";
-import type { BookshelfStyle } from "@/types";
+import type { BookshelfStyle } from "@prisma/client";
 
 const BOOKSHELF_STYLES: {
 	value: BookshelfStyle;

@@ -5,9 +5,9 @@ import { api } from "@/trpc/server";
 import { cache } from "react";
 
 interface BookshelfPageProps {
-	params: {
+	params: Promise<{
 		slug: string;
-	};
+	}>;
 }
 
 const getBookshelfBySlug = cache((slug: string) => {
@@ -15,7 +15,7 @@ const getBookshelfBySlug = cache((slug: string) => {
 });
 
 export default async function BookshelfPage({ params }: BookshelfPageProps) {
-	const { slug } = params;
+	const { slug } = await params;
 
 	const bookshelf = await getBookshelfBySlug(slug);
 
@@ -27,7 +27,7 @@ export default async function BookshelfPage({ params }: BookshelfPageProps) {
 }
 
 export async function generateMetadata({ params }: BookshelfPageProps) {
-	const { slug } = params;
+	const { slug } = await params;
 	const bookshelf = await getBookshelfBySlug(slug);
 
 	if (!bookshelf) {
