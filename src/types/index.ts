@@ -7,12 +7,12 @@ export type BookshelfWithBooks = Bookshelf & {
 };
 
 export type BookWithRecommender = Book & {
-  recommender: User;
+  recommender: Pick<User, 'id' | 'name' | 'image'>;
 };
 
 export type BookshelfWithBooksAndRecommenders = Bookshelf & {
   books: BookWithRecommender[];
-  user?: User;
+  user?: Pick<User, 'id' | 'name' | 'image'>;
 };
 
 // 책장 스타일
