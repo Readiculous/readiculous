@@ -51,7 +51,7 @@ model User {
     accounts        Account[]
     sessions        Session[]
     bookshelves     Bookshelf[]
-    recommendations Book[]
+    recommendations Book[]      @relation("UserRecommendations")
     createdAt       DateTime    @default(now())
     updatedAt       DateTime    @updatedAt
 }
@@ -102,7 +102,7 @@ model Book {
     bookshelfId   String
     bookshelf     Bookshelf @relation(fields: [bookshelfId], references: [id], onDelete: Cascade)
     recommenderId String
-    recommender   User      @relation(fields: [recommenderId], references: [id])
+    recommender   User      @relation("UserRecommendations", fields: [recommenderId], references: [id])
     createdAt     DateTime  @default(now())
     updatedAt     DateTime  @updatedAt
 

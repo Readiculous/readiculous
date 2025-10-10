@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { BookMarked } from "lucide-react";
+import Link from "next/link";
 
 import { auth } from "@/server/auth";
 import { HydrateClient } from "@/trpc/server";
@@ -18,14 +18,14 @@ export default async function Home() {
 						</h1>
 					</div>
 
-					<p className="text-xl text-purple-100 text-center max-w-2xl">
+					<p className="max-w-2xl text-center text-purple-100 text-xl">
 						친구들이 책을 추천해주고 특정일에 한 번에 공개되는 바이럴 웹 서비스
 					</p>
 
 					<div className="flex flex-col items-center justify-center gap-4">
 						{session ? (
 							<>
-								<p className="text-center text-xl text-white">
+								<p className="text-center text-white text-xl">
 									환영합니다, {session.user?.name}님!
 								</p>
 								<div className="flex gap-4">
