@@ -50,3 +50,47 @@ export type GoogleBooksSearchResponse = {
 	items?: GoogleBookVolume[];
 	totalItems: number;
 };
+
+export type KakaoShareButtonProps = {
+	url: string;
+	title?: string;
+	description?: string;
+};
+
+interface KakaoShareContent {
+	title: string;
+	description: string;
+	imageUrl: string;
+	link: {
+		mobileWebUrl: string;
+		webUrl: string;
+	};
+}
+
+interface KakaoShareButton {
+	title: string;
+	link: {
+		mobileWebUrl: string;
+		webUrl: string;
+	};
+}
+
+interface KakaoShareOptions {
+	objectType: "feed" | "list" | "location" | "commerce" | "text";
+	content: KakaoShareContent;
+	buttons?: KakaoShareButton[];
+}
+
+interface Kakao {
+	init: (appKey: string) => void;
+	isInitialized: () => boolean;
+	Share: {
+		sendDefault: (options: KakaoShareOptions) => void;
+	};
+}
+
+declare global {
+	interface Window {
+		Kakao?: Kakao;
+	}
+}
